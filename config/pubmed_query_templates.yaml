@@ -1,0 +1,17 @@
+version: 1
+blocks:
+  evidence_filter: '(systematic[sb] OR meta-analysis[pt])'
+  quality_filter: '(hasabstract)'
+  nutrition_broad: >
+    (diet*[tiab] OR nutrition*[tiab] OR nutrient*[tiab] OR intake[tiab]
+     OR supplement*[tiab] OR vitamin*[tiab] OR mineral*[tiab]
+     OR "dietary fiber"[tiab] OR fibre[tiab] OR polyphenol*[tiab] OR antioxidant*[tiab])
+  grain_food: >
+    ("Whole Grains"[mh] OR "whole grain*"[tiab] OR cereal*[tiab] OR grain*[tiab]
+     OR oat*[tiab] OR barley[tiab] OR "brown rice"[tiab] OR millet[tiab] OR sorghum[tiab]
+     OR quinoa[tiab] OR buckwheat[tiab]
+     OR legume*[tiab] OR bean*[tiab] OR soybean*[tiab] OR lentil*[tiab] OR chickpea*[tiab])
+
+templates:
+  nutrient_sr: '({condition}) AND {nutrition_broad} AND {evidence_filter} AND {quality_filter}'
+  grain_sr:    '({condition}) AND {grain_food} AND {evidence_filter} AND {quality_filter}'

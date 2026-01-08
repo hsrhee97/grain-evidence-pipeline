@@ -1,0 +1,204 @@
+version: 1
+questions:
+  - id: Q1
+    title: "주 섭취 대상 성별"
+    weight: 0.10
+    type: population
+    options:
+      - id: gender_male
+        label_ko: "남 위주"
+        type: none
+      - id: gender_female
+        label_ko: "여 위주"
+        type: none
+      - id: gender_mixed
+        label_ko: "혼성"
+        type: none
+      - id: gender_pregnant
+        label_ko: "임산부"
+        type: none
+
+  - id: Q2
+    title: "주 섭취 대상 나이"
+    weight: 0.00
+    type: population
+    options:
+      - id: age_0_10
+        label_ko: "0~10대"
+        type: none
+      - id: age_20_30
+        label_ko: "20-30대"
+        type: none
+      - id: age_40_50
+        label_ko: "40~50대"
+        type: none
+      - id: age_60_plus
+        label_ko: "60대 이상"
+        type: none
+
+  - id: Q3
+    title: "선호식감"
+    weight: 0.10
+    type: preference
+    options:
+      - id: texture_dry
+        label_ko: "고슬밥"
+        type: preference
+      - id: texture_sticky
+        label_ko: "찰진밥"
+        type: preference
+      - id: texture_no_beans
+        label_ko: "콩없는 밥"
+        type: preference
+      - id: texture_any
+        label_ko: "선호없음"
+        type: preference
+
+  - id: Q4
+    title: "질병 보유"
+    weight: 0.20
+    type: evidence
+    options:
+      - id: disease_diabetes
+        label_ko: "당뇨병"
+        type: evidence
+        topic_key: diabetes
+      - id: disease_hypertension
+        label_ko: "고혈압"
+        type: evidence
+        topic_key: hypertension
+      - id: disease_cancer_prevention
+        label_ko: "암 예방"
+        type: evidence
+        topic_key: cancer_prevention
+      - id: disease_none
+        label_ko: "해당 없음"
+        type: none
+
+  - id: Q5
+    title: "체질 개선1"
+    weight: 0.20
+    type: evidence
+    options:
+      - id: body_obesity
+        label_ko: "비만"
+        type: evidence
+        topic_key: obesity
+      - id: body_fatigue
+        label_ko: "피로 회복"
+        type: evidence
+        topic_key: fatigue
+      - id: body_inflammation
+        label_ko: "체내 염증 감소"
+        type: evidence
+        topic_key: inflammation
+      - id: body_none_1
+        label_ko: "해당 없음"
+        type: none
+
+  - id: Q6
+    title: "체질 개선2"
+    weight: 0.20
+    type: evidence
+    options:
+      - id: body_constipation
+        label_ko: "변비"
+        type: evidence
+        topic_key: constipation
+      - id: body_immunity
+        label_ko: "면역 강화"
+        type: evidence
+        topic_key: immunity
+      - id: body_liver
+        label_ko: "간 건강"
+        type: evidence
+        topic_key: liver_health
+      - id: body_cholesterol
+        label_ko: "혈중 콜레스테롤"
+        type: evidence
+        topic_key: cholesterol
+      - id: body_none_2
+        label_ko: "해당 없음"
+        type: none
+
+  - id: Q7
+    title: "효과 기대1"
+    weight: 0.10
+    type: evidence
+    options:
+      - id: effect_osteoporosis
+        label_ko: "골다공증"
+        type: evidence
+        topic_key: osteoporosis
+      - id: effect_dementia
+        label_ko: "치매 예방"
+        type: evidence
+        topic_key: dementia_prevention
+      - id: effect_insomnia
+        label_ko: "불면증"
+        type: evidence
+        topic_key: insomnia
+      - id: effect_none_1
+        label_ko: "해당 없음"
+        type: none
+
+  - id: Q8
+    title: "효과 기대2"
+    weight: 0.10
+    type: evidence
+    options:
+      - id: effect_nafld
+        label_ko: "지방간 저하"
+        type: evidence
+        topic_key: nafld
+      - id: effect_antiaging
+        label_ko: "저속노화(항산화)"
+        type: evidence
+        topic_key: antiaging_antioxidant
+      - id: effect_hairloss
+        label_ko: "탈모"
+        type: evidence
+        topic_key: hair_loss
+      - id: effect_none_2
+        label_ko: "해당 없음"
+        type: none
+
+  - id: Q9
+    title: "기피곡물"
+    weight: 0.00
+    type: filter
+    options:
+      - id: avoid_none
+        label_ko: "없음"
+        type: filter
+        hard_filter_kind: none
+      - id: avoid_user_input
+        label_ko: "기입"
+        type: filter
+        hard_filter_kind: user_input_avoid
+      - id: avoid_soy_allergy
+        label_ko: "대두 알러지"
+        type: filter
+        hard_filter_kind: soy_allergy
+      - id: avoid_gluten_free
+        label_ko: "글루텐 프리"
+        type: filter
+        hard_filter_kind: gluten_free
+
+  - id: Q10
+    title: "섭취 빈도"
+    weight: 0.00
+    type: none
+    options:
+      - id: freq_1_3
+        label_ko: "주 1~3회"
+        type: none
+      - id: freq_4_6
+        label_ko: "주 4~6회"
+        type: none
+      - id: freq_7_9
+        label_ko: "주 7~9회"
+        type: none
+      - id: freq_10_plus
+        label_ko: "주 10회 이상"
+        type: none

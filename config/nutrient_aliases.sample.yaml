@@ -1,0 +1,11 @@
+version: 1
+aliases:
+  dietary fiber: dietary_fiber
+  fibre: dietary_fiber
+  magnesium: magnesium
+  potassium: potassium
+  sodium: sodium
+  folate: folate
+  folic acid: folate
+  iron: iron
+  zinc: zinc

@@ -1,0 +1,35 @@
+version: 1
+paths:
+  questionnaire: "config/questionnaire.sample.yaml"
+  topics: "config/topics.sample.yaml"
+  pubmed_templates: "config/pubmed_query_templates.yaml"
+  nutrient_aliases: "config/nutrient_aliases.sample.yaml"
+  grain_csv: "data/grain_nutrients.csv"
+  output_db: "outputs/grain_rules.sqlite"
+  reports_dir: "reports"
+
+pubmed:
+  retmax_per_query: 25
+  sort: "relevance"
+  entrez_email_env: "NCBI_EMAIL"
+  entrez_api_key_env: "NCBI_API_KEY"
+  request_delay_sec_no_key: 0.4
+  request_delay_sec_with_key: 0.12
+
+llm:
+  provider: "openai"
+  model: "gpt-4o-mini"
+  temperature: 0.2
+  max_output_tokens: 800
+  enable_llm: true
+
+scoring:
+  nutrient_standardization: "minmax"
+  top_n_grains_per_option: 15
+
+review:
+  min_papers_per_option: 5
+  min_relevant_papers_per_option: 2
+  max_unmapped_ratio_warn: 0.5
+  sample_claims_per_option: 3
+  export_csv: true

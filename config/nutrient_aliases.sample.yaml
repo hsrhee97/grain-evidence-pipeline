@@ -1,11 +1,17 @@
 version: 1
 aliases:
-  dietary fiber: dietary_fiber
-  fibre: dietary_fiber
-  magnesium: magnesium
-  potassium: potassium
-  sodium: sodium
-  folate: folate
-  folic acid: folate
-  iron: iron
-  zinc: zinc
+  dietary fiber: 총 식이섬유
+  dietary fibre: 총 식이섬유
+  total dietary fiber: 총 식이섬유
+  fiber: 총 식이섬유
+  fibre: 총 식이섬유
+  magnesium: 마그네슘
+  potassium: 칼륨
+  sodium: 나트륨
+  folate: 엽산
+  folic acid: 엽산
+  iron: 철
+  zinc: 아연
+  calcium: 칼슘
+  phosphorus: 인
+  polyunsaturated fatty acids: 총 다가 불포화지방산

@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import logging
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
 import typer
+from dotenv import load_dotenv
 from sqlalchemy import select
 
 from grain_pipeline.aggregator import aggregate_option_profiles
@@ -22,12 +23,12 @@ from grain_pipeline.extractor import extract_claims_for_paper
 from grain_pipeline.grain_loader import load_grain_csv
 from grain_pipeline.llm_client import LLMClient
 from grain_pipeline.mapper import map_claim_items
-from grain_pipeline.models import Option, OptionPaper, Paper, Question, Run
+from grain_pipeline.models import Nutrient, Option, OptionPaper, Paper, Question, Run
 from grain_pipeline.pubmed_client import PubMedClient, PubMedService
 from grain_pipeline.query_builder import build_queries
 from grain_pipeline.review_agent import generate_review_report
 from grain_pipeline.scorer import score_grains
-from grain_pipeline.utils import hash_texts, setup_logging
+from grain_pipeline.utils import hash_texts, normalize_key, setup_logging
 
 app = typer.Typer(help="Grain evidence pipeline CLI")
 
@@ -40,6 +41,7 @@ def build(
     skip_llm: bool = typer.Option(False, "--skip-llm"),
     rebuild_db: bool = typer.Option(False, "--rebuild-db"),
 ) -> None:
+    load_dotenv()
     setup_logging()
     logger = logging.getLogger(__name__)
 
@@ -104,6 +106,8 @@ def build(
                     )
 
         load_grain_csv(session, pipeline.paths.grain_csv)
+        nutrient_keys = {nut.key for nut in session.scalars(select(Nutrient)).all()}
+        alias_map = {normalize_key(key): normalize_key(value) for key, value in aliases.aliases.items()}
 
         limit_option_set = None
         if limit_options:
@@ -167,6 +171,8 @@ def build(
                         paper=paper,
                         model_name=pipeline.llm.model,
                         enable_llm=llm_config.enable_llm,
+                        nutrient_keys=nutrient_keys,
+                        alias_map=alias_map,
                     )
 
         map_claim_items(session, aliases.aliases)
@@ -174,7 +180,7 @@ def build(
         score_grains(session, run_id, pipeline.scoring.nutrient_standardization)
 
         run.status = "finished"
-        run.finished_at = datetime.utcnow()
+        run.finished_at = datetime.now(timezone.utc)
         logger.info("Build complete run_id=%s", run_id)
 
 

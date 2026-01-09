@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 import os
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Iterable, List
 
 from Bio import Entrez
@@ -74,7 +74,7 @@ class PubMedService:
                     pmid=pmid,
                     query_used=query,
                     rank=rank,
-                    retrieved_at=datetime.utcnow(),
+                    retrieved_at=datetime.now(timezone.utc),
                 )
             )
         return pmids

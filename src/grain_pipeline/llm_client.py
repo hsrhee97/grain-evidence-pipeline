@@ -29,7 +29,7 @@ LLM_SCHEMA: Dict[str, Any] = {
                 "properties": {
                     "claim_type": {
                         "type": "string",
-                        "enum": ["nutrient", "food", "diet_pattern", "other"],
+                        "enum": ["nutrient"],
                     },
                     "term": {"type": "string"},
                     "direction": {
@@ -41,7 +41,15 @@ LLM_SCHEMA: Dict[str, Any] = {
                     "evidence_text": {"type": ["string", "null"]},
                     "notes": {"type": ["string", "null"]},
                 },
-                "required": ["claim_type", "term", "direction", "confidence"],
+                "required": [
+                    "claim_type",
+                    "term",
+                    "direction",
+                    "confidence",
+                    "outcome",
+                    "evidence_text",
+                    "notes",
+                ],
             },
         },
         "limitations": {"type": "array", "items": {"type": "string"}},
@@ -52,9 +60,11 @@ LLM_SCHEMA: Dict[str, Any] = {
 SYSTEM_PROMPT = """
 You are a scientific evidence extraction assistant.
 Only use information explicitly stated in the abstract. Do not hallucinate.
+Extract nutrient/compound terms only (vitamins, minerals, macronutrients, fiber, fatty acids).
+Do NOT include foods, food groups, diets, dietary patterns, behaviors, or outcomes as terms.
+If no nutrient is explicitly mentioned, return an empty claims list.
 Classify directions: positive (recommended/beneficial/risk reduction), negative (harmful/increased risk),
 neutral (no significant effect/insufficient evidence), mixed (conflicting results).
-Prefer nutrient terms; if food or dietary patterns are mentioned, use claim_type accordingly.
 Use short evidence_text snippets from the abstract.
 """.strip()
 

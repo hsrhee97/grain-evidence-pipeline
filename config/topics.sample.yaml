@@ -4,23 +4,23 @@ topics:
     condition_query: >
       ("Diabetes Mellitus"[mh] OR "Diabetes Mellitus, Type 2"[mh] OR diabetes[tiab] OR T2DM[tiab] OR "type 2 diabetes"[tiab]
        OR HbA1c[tiab] OR hyperglyc*[tiab] OR "blood glucose"[tiab])
-    templates: ["nutrient_sr", "grain_sr"]
+    templates: ["nutrient_sr"]
 
   hypertension:
     condition_query: >
       ("Hypertension"[mh] OR hypertension[tiab] OR "blood pressure"[tiab] OR systolic[tiab] OR diastolic[tiab])
-    templates: ["nutrient_sr", "grain_sr"]
+    templates: ["nutrient_sr"]
 
   cancer_prevention:
     condition_query: >
       (("Neoplasms"[mh] OR cancer[tiab] OR neoplasm*[tiab] OR carcinoma*[tiab])
        AND (prevent*[tiab] OR prevention[tiab] OR incidence[tiab] OR "risk reduction"[tiab]))
-    templates: ["nutrient_sr", "grain_sr"]
+    templates: ["nutrient_sr"]
 
   obesity:
     condition_query: >
       ("Obesity"[mh] OR obesity[tiab] OR overweight[tiab] OR "body mass index"[tiab] OR BMI[tiab] OR "weight loss"[tiab])
-    templates: ["nutrient_sr", "grain_sr"]
+    templates: ["nutrient_sr"]
 
   fatigue:
     condition_query: >
@@ -30,32 +30,32 @@ topics:
   inflammation:
     condition_query: >
       ("Inflammation"[mh] OR inflammation[tiab] OR inflammatory[tiab] OR CRP[tiab] OR "C-reactive protein"[tiab] OR cytokine*[tiab])
-    templates: ["nutrient_sr", "grain_sr"]
+    templates: ["nutrient_sr"]
 
   constipation:
     condition_query: >
       ("Constipation"[mh] OR constipation[tiab] OR "bowel movement"[tiab] OR stool[tiab] OR "stool frequency"[tiab])
-    templates: ["nutrient_sr", "grain_sr"]
+    templates: ["nutrient_sr"]
 
   immunity:
     condition_query: >
       ("Immune System"[mh] OR immunity[mh] OR immun*[tiab] OR "immune function"[tiab] OR immunomodulat*[tiab])
-    templates: ["nutrient_sr", "grain_sr"]
+    templates: ["nutrient_sr"]
 
   liver_health:
     condition_query: >
       ("Liver Diseases"[mh] OR liver[tiab] OR hepatic[tiab] OR "liver function"[tiab] OR ALT[tiab] OR AST[tiab])
-    templates: ["nutrient_sr", "grain_sr"]
+    templates: ["nutrient_sr"]
 
   cholesterol:
     condition_query: >
       (hypercholesterolemia[mh] OR cholesterol[mh] OR hypercholesterolemia[tiab] OR cholesterol[tiab] OR LDL[tiab] OR triglyceride*[tiab])
-    templates: ["nutrient_sr", "grain_sr"]
+    templates: ["nutrient_sr"]
 
   osteoporosis:
     condition_query: >
       (osteoporosis[mh] OR osteoporosis[tiab] OR "bone mineral density"[tiab] OR BMD[tiab] OR fracture*[tiab])
-    templates: ["nutrient_sr", "grain_sr"]
+    templates: ["nutrient_sr"]
 
   dementia_prevention:
     condition_query: >
@@ -71,12 +71,12 @@ topics:
   nafld:
     condition_query: >
       ("Non-alcoholic Fatty Liver Disease"[mh] OR NAFLD[tiab] OR "nonalcoholic fatty liver"[tiab] OR "hepatic steatosis"[tiab])
-    templates: ["nutrient_sr", "grain_sr"]
+    templates: ["nutrient_sr"]
 
   antiaging_antioxidant:
     condition_query: >
       ("Aging"[mh] OR "Oxidative Stress"[mh] OR aging[tiab] OR anti-aging[tiab] OR antioxidant*[tiab] OR "oxidative stress"[tiab])
-    templates: ["nutrient_sr", "grain_sr"]
+    templates: ["nutrient_sr"]
 
   hair_loss:
     condition_query: >

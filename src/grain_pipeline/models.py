@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 
 from sqlalchemy import (
     Boolean,
@@ -21,11 +21,15 @@ class Base(DeclarativeBase):
     pass
 
 
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
 class Run(Base):
     __tablename__ = "runs"
 
     id: Mapped[str] = mapped_column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
-    started_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    started_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
     finished_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     questionnaire_path: Mapped[str] = mapped_column(String)
     topics_path: Mapped[str] = mapped_column(String)
@@ -101,7 +105,7 @@ class Paper(Base):
     year: Mapped[str | None] = mapped_column(String, nullable=True)
     publication_types: Mapped[str | None] = mapped_column(Text, nullable=True)
     url: Mapped[str | None] = mapped_column(String, nullable=True)
-    fetched_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
 
 
 class OptionPaper(Base):
@@ -113,7 +117,7 @@ class OptionPaper(Base):
     pmid: Mapped[str] = mapped_column(ForeignKey("papers.pmid"))
     query_used: Mapped[str] = mapped_column(Text)
     rank: Mapped[int | None] = mapped_column(Integer, nullable=True)
-    retrieved_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    retrieved_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
 
     __table_args__ = (UniqueConstraint("run_id", "option_id", "pmid", name="uq_option_paper"),)
 
@@ -129,7 +133,7 @@ class ExtractedClaim(Base):
     is_relevant: Mapped[bool] = mapped_column(Boolean)
     model_name: Mapped[str] = mapped_column(String)
     raw_json: Mapped[str] = mapped_column(Text)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
 
     __table_args__ = (UniqueConstraint("run_id", "option_id", "pmid", name="uq_extracted_claim"),)
 

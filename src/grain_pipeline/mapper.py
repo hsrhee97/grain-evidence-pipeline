@@ -17,6 +17,7 @@ def map_claim_items(session: Session, aliases: Dict[str, str], fuzzy_threshold: 
     nutrients = session.scalars(select(Nutrient)).all()
     nutrient_by_key = {nut.key: nut for nut in nutrients}
     nutrient_labels = {nut.id: normalize_label(nut.label_raw) for nut in nutrients}
+    normalized_aliases = {normalize_key(key): normalize_key(value) for key, value in aliases.items()}
 
     claims = session.scalars(select(ClaimItemModel)).all()
     for claim in claims:
@@ -50,7 +51,7 @@ def map_claim_items(session: Session, aliases: Dict[str, str], fuzzy_threshold: 
             )
             continue
 
-        alias_key = aliases.get(claim.term.lower())
+        alias_key = normalized_aliases.get(normalize_key(claim.term))
         if alias_key and alias_key in nutrient_by_key:
             session.add(
                 MappedClaimItem(
@@ -89,3 +90,4 @@ def map_claim_items(session: Session, aliases: Dict[str, str], fuzzy_threshold: 
                     mapped_confidence=0,
                     mapping_notes="No match",
                 )
+            )

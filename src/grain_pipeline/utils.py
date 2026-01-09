@@ -22,7 +22,7 @@ def normalize_key(text: str) -> str:
     text = text.strip().lower()
     text = re.sub(r"\s+", " ", text)
     text = re.sub(r"[()\[\]{}]", "", text)
-    text = re.sub(r"[^a-z0-9\s_-]", "", text)
+    text = re.sub(r"[^a-z0-9\s_\-\u3131-\u318E\uAC00-\uD7A3]", "", text)
     text = text.replace("-", " ").replace("_", " ")
     text = re.sub(r"\s+", " ", text).strip()
     return text.replace(" ", "_")
@@ -32,7 +32,7 @@ def normalize_label(text: str) -> str:
     text = text.strip().lower()
     text = re.sub(r"\s+", " ", text)
     text = re.sub(r"[()\[\]{}]", "", text)
-    text = re.sub(r"[^a-z0-9\s]", "", text)
+    text = re.sub(r"[^a-z0-9\s\u3131-\u318E\uAC00-\uD7A3]", "", text)
     return text
 
 

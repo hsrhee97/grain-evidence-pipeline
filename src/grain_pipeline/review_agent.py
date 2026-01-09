@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import logging
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -43,7 +43,7 @@ def generate_review_report(
     grain_map = {grain.id: grain.food_name for grain in session.scalars(select(Grain)).all()}
 
     summary_records = []
-    report_payload = {"run_id": run_id, "generated_at": datetime.utcnow().isoformat(), "options": {}}
+    report_payload = {"run_id": run_id, "generated_at": datetime.now(timezone.utc).isoformat(), "options": {}}
 
     for option in option_rows:
         papers_total = session.scalar(
@@ -93,6 +93,7 @@ def generate_review_report(
 
         top_pos = session.execute(
             select(Nutrient.label_raw, OptionNutrientProfile.score_raw)
+            .select_from(OptionNutrientProfile)
             .join(Nutrient, OptionNutrientProfile.nutrient_id == Nutrient.id)
             .where(
                 OptionNutrientProfile.run_id == run_id,
@@ -103,6 +104,7 @@ def generate_review_report(
         ).all()
         top_neg = session.execute(
             select(Nutrient.label_raw, OptionNutrientProfile.score_raw)
+            .select_from(OptionNutrientProfile)
             .join(Nutrient, OptionNutrientProfile.nutrient_id == Nutrient.id)
             .where(
                 OptionNutrientProfile.run_id == run_id,
@@ -113,6 +115,7 @@ def generate_review_report(
         ).all()
         contradictions = session.execute(
             select(Nutrient.label_raw)
+            .select_from(OptionNutrientProfile)
             .join(Nutrient, OptionNutrientProfile.nutrient_id == Nutrient.id)
             .where(
                 OptionNutrientProfile.run_id == run_id,
@@ -219,7 +222,10 @@ def generate_review_report(
     if export_csv:
         pd.DataFrame({"term": unmapped}).to_csv(target_dir / "unmapped_nutrients.csv", index=False)
 
-    (target_dir / "review.json").write_text(json.dumps(report_payload, ensure_ascii=False, indent=2))
+    (target_dir / "review.json").write_text(
+        json.dumps(report_payload, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
 
     md_lines = [
         f"# Review Report ({run_id})",

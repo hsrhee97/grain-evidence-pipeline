@@ -20,7 +20,7 @@ llm:
   provider: "openai"
   model: "gpt-4o-mini"
   temperature: 0.2
-  max_output_tokens: 800
+  max_output_tokens: 1600
   enable_llm: true
 
 scoring:

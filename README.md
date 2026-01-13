@@ -57,6 +57,4 @@ python -m grain_pipeline build \
   - `reports/<run_id>/option_summary.csv`
   - `reports/<run_id>/unmapped_nutrients.csv`
 
-## 주의
 
-본 결과는 의료 자문이 아니며 내부 룰 생성용입니다.
